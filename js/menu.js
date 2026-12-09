@@ -55,7 +55,7 @@ const SECTIONS = [
   ['Produce', /garlic|onion|shallot|carrot|celery|mushroom|potato|squash|pumpkin|lime|lemon|orange|apple|tomatillo|tomato(?! paste)|jalape|chil|pepper(?!corn)s?\b(?<!salt and pepper)|cilantro|parsley|basil|mint|herb|ginger root|lettuce|spinach|cabbage|leek|zucchini|courgette|avocado|banana|berr/],
   ['Meat & fish', /chicken|pork|beef|lamb|bacon|sausage|turkey|fish|salmon|shrimp|prawn|mince/],
   ['Dairy & eggs', /milk|cream|butter|cheese|cheddar|parmesan|queso|egg|yogurt|yoghurt|crème/],
-  ['Bread & tortillas', /tortilla|bread|bun|pita|wrap|pie dough|pie crust|pastry/],
+  ['Bread & tortillas', /tortilla|bread(?! flour)|bun|pita|wrap|pie dough|pie crust|pastry/],
   ['Spices & herbs', /\bground\b|salt|pepper|cinnamon|nutmeg|clove|thyme|oregano|bay lea|cumin|paprika|chili powder|vanilla/],
   ['Baking', /flour|sugar|baking|yeast|cocoa|chocolate|syrup|honey|cornstarch/],
   ['Pantry', /.*/],
