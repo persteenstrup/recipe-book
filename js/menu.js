@@ -52,7 +52,7 @@ function keyFor(name) {
 const SECTIONS = [
   ['Frozen', /\bfrozen\b/],
   ['Pantry', /stock|broth|paste|sauce|\boil\b|vinegar|canned|tinned/],
-  ['Produce', /garlic|onion|shallot|carrot|celery|mushroom|potato|squash|pumpkin|lime|lemon|orange|apple|tomatillo|tomato(?! paste)|jalape|chil|pepper(?!corn)s?\b(?<!salt and pepper)|cilantro|parsley|basil|mint|herb|ginger root|lettuce|spinach|cabbage|leek|zucchini|courgette|avocado|banana|berr/],
+  ['Produce', /garlic|onion|shallot|carrot|celery|mushroom|potato|squash|pumpkin|lime|lemon|orange|apple|tomatillo|tomato(?! paste)|jalape|chil|pepper(?!corn)s?\b(?<!salt and pepper)(?<!black pepper)|cilantro|parsley|basil|mint|herb|ginger root|lettuce|spinach|cabbage|leek|zucchini|courgette|avocado|banana|berr/],
   ['Meat & fish', /chicken|pork|beef|lamb|bacon|sausage|turkey|fish|salmon|shrimp|prawn|mince/],
   ['Dairy & eggs', /milk|cream|butter|cheese|cheddar|parmesan|queso|egg|yogurt|yoghurt|crème/],
   ['Bread & tortillas', /tortilla|bread(?! flour)|bun|pita|wrap|pie dough|pie crust|pastry/],

@@ -45,7 +45,7 @@ const DENSITIES = [
   ['butter', .96, true], ['baking powder', .81, true], ['baking soda', .96, true], ['bicarbonate', .96, true],
   ['salt', 1.2, true], ['yeast', .6, true], ['honey', 1.42, true], ['maple syrup', 1.32, true], ['syrup', 1.37, true],
   ['peanut butter', 1.08, true], ['condensed milk', 1.14, false], ['evaporated milk', 1.07, false], ['yogurt', 1.03, false], ['yoghurt', 1.03, false],
-  ['cream', 1.0, false], ['milk', 1.03, false], ['water', 1.0, false], ['stock', 1.0, false], ['broth', 1.0, false],
+  ['buttermilk', 1.03, false], ['cream', 1.0, false], ['milk', 1.03, false], ['water', 1.0, false], ['stock', 1.0, false], ['broth', 1.0, false],
   ['oil', .92, false], ['wine', .99, false], ['vinegar', 1.01, false], ['juice', 1.04, false],
 ].sort((a, b) => b[0].length - a[0].length);
 
