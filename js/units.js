@@ -31,27 +31,24 @@ const ALIASES = {
   pints: 'pint', pt: 'pint', quarts: 'quart', qt: 'quart', gallons: 'gallon', gal: 'gallon',
 };
 
-// Grams per millilitre for common ingredients. "dry" ones are weighed in metric kitchens.
-// Longer names are matched first, so "brown sugar" wins over "sugar".
+// Grams per millilitre for a few staples whose density is well known and stable.
+// Only these ever convert between cups and grams; everything else stays volume to volume
+// or weight to weight unless the recipe line gives the second measure itself.
+// Matched on whole words in the ingredient's short name, with exclusions, so "butternut" isn't butter.
 const DENSITIES = [
-  ['almond flour', .40, true], ['bread flour', .54, true], ['whole wheat flour', .51, true], ['wholemeal flour', .51, true],
-  ['rye flour', .43, true], ['cake flour', .48, true], ['self-raising flour', .53, true], ['self-rising flour', .53, true],
-  ['flour', .53, true], ['cornstarch', .54, true], ['cornflour', .54, true], ['corn starch', .54, true],
-  ['brown sugar', .93, true], ['powdered sugar', .51, true], ['icing sugar', .51, true], ['confectioners', .51, true],
-  ['caster sugar', .85, true], ['sugar', .85, true], ['cocoa', .36, true], ['chocolate chips', .72, true],
-  ['rolled oats', .38, true], ['oats', .38, true], ['rice', .78, true], ['quinoa', .72, true], ['lentils', .82, true],
-  ['breadcrumbs', .45, true], ['frozen peas', .6, true], ['peas', .6, true], ['panko', .25, true], ['parmesan', .42, true], ['grated cheese', .47, true], ['shredded', .47, true],
-  ['raisins', .63, true], ['walnuts', .5, true], ['pecans', .45, true], ['almonds', .6, true], ['nuts', .55, true],
-  ['butter', .96, true], ['baking powder', .81, true], ['baking soda', .96, true], ['bicarbonate', .96, true],
-  ['salt', 1.2, true], ['yeast', .6, true], ['honey', 1.42, true], ['maple syrup', 1.32, true], ['syrup', 1.37, true],
-  ['peanut butter', 1.08, true], ['condensed milk', 1.14, false], ['evaporated milk', 1.07, false], ['yogurt', 1.03, false], ['yoghurt', 1.03, false],
-  ['buttermilk', 1.03, false], ['cream', 1.0, false], ['milk', 1.03, false], ['water', 1.0, false], ['stock', 1.0, false], ['broth', 1.0, false],
-  ['oil', .92, false], ['wine', .99, false], ['vinegar', 1.01, false], ['juice', 1.04, false],
-].sort((a, b) => b[0].length - a[0].length);
+  { re: /\bwater\b/, not: /\b(rose|orange blossom|coconut)\b/, d: 1.0, liquid: true },
+  { re: /\bmilk\b/, not: /\b(condensed|evaporated|coconut|almond|oat|soy|powder(ed)?|chocolate)\b|buttermilk/, d: 1.03, liquid: true },
+  { re: /\bbuttermilk\b/, d: 1.03, liquid: true },
+  { re: /\b(heavy|whipping|double|single|light) cream\b|^cream\b/, not: /\b(sour|ice|cheese|of)\b/, d: 1.0, liquid: true },
+  { re: /\b(stock|broth)\b/, d: 1.0, liquid: true },
+  { re: /\boil\b/, d: 0.92, liquid: true },
+  { re: /\bbutter\b/, not: /\b(peanut|almond|nut|apple|cocoa|shea)\b/, d: 0.96, liquid: false, stick: true },
+  { re: /\b(granulated|white|caster|superfine|plain|toasted)?\s*sugar\b/, not: /\b(brown|powdered|icing|confectioners'?|coconut|demerara|muscovado|turbinado|raw)\b/, d: 0.85, liquid: false },
+];
 
 export function densityFor(name) {
-  const n = name.toLowerCase();
-  for (const [k, d, dry] of DENSITIES) if (n.includes(k)) return { d, dry };
+  const n = shortName({ name }).toLowerCase();
+  for (const x of DENSITIES) if (x.re.test(n) && !(x.not && x.not.test(n))) return x;
   return null;
 }
 
@@ -157,7 +154,8 @@ function fmtMetricVolume(ml) {
 function fmtSpoon(ml) {
   // Spoons are shared by both systems; good for small amounts.
   const tsp = ml / UNITS.tsp.f;
-  if (tsp < 2.9) return { n: fraction(tsp, [0, 1 / 8, 1 / 4, 1 / 2, 3 / 4, 1]), u: 'tsp' };
+  if (tsp < 0.09) return { n: '', u: 'pinch' }; // never show "0 tsp"
+  if (tsp < 2.9) { const n = fraction(tsp, [0, 1 / 8, 1 / 4, 1 / 2, 3 / 4, 1]); return { n: n === '0' ? '⅛' : n, u: 'tsp' }; }
   const tbsp = ml / UNITS.tbsp.f;
   return { n: fraction(tbsp, [0, 1 / 2, 1]), u: 'tbsp' };
 }
@@ -171,7 +169,13 @@ function fmtUsVolume(ml) {
   const allowed = [0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1];
   if (cups < 1) {
     const nearest = allowed.reduce((b, a) => Math.abs(cups - a) < Math.abs(cups - b) ? a : b);
-    if (Math.abs(nearest - cups) / cups > 0.06) return fmtSpoon(ml); // e.g. ⅜ cup reads better as 6 tbsp
+    if (Math.abs(nearest - cups) / cups > 0.06) {
+      if (cups < 0.5) return fmtSpoon(ml); // e.g. ⅜ cup reads better as 6 tbsp
+      // "¾ cup + 1½ tbsp" rather than "13½ tbsp"
+      const base = [3 / 4, 1 / 2].find(a => a <= cups);
+      const tbsp = Math.round((cups - base) * 16 * 2) / 2;
+      if (tbsp >= 0.5) return { n: `${fraction(base)} cup + ${fraction(tbsp, [0, 1 / 2, 1])}`, u: 'tbsp' };
+    }
   }
   const n = fraction(cups, allowed);
   return { n, u: /^(1|[¼⅓½⅔¾])$/.test(n) ? 'cup' : 'cups' };
@@ -188,14 +192,20 @@ function fmtUsMass(g, keepOz = false) {
 
 function fmtCount(x, whole) {
   if (whole) return String(Math.max(1, Math.round(x)));
-  return fraction(x, [0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1]);
+  const n = fraction(x, [0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1]);
+  return n === '0' && x > 0 ? '¼' : n;
 }
 
 // Convert an amount for display. mode: 'original' | 'metric' | 'us'
+// Returns { n, u } plus est: true when the figure is an estimate from a density (cups <-> grams).
 export function convert(ing, qty, mode) {
   const u = ing.unit ? UNITS[ing.unit] : null;
-  // Prefer the author's own alternate amounts (e.g. "1/2 cup (8 g)") over estimates from densities.
-  if (u && ing.alts && mode !== 'original' && !(u.sys === 'spoon' && mode === 'metric' && qty * u.f <= 45)) {
+  if (!u) return { n: fmtCount(qty, ing.flags.whole), u: '' };
+  // Original units at the original size: show exactly what the recipe says ("113 g", not "115 g").
+  if (mode === 'original' && u.sys === 'metric' && Math.abs(qty - ing.qty) < 1e-9) return { n: trimNum(qty), u: ing.unit };
+
+  // Prefer the author's own alternate amounts (e.g. "1/2 cup (8 g)") over anything estimated.
+  if (ing.alts && mode !== 'original' && !(u.sys === 'spoon' && mode === 'metric' && qty * u.f <= 45)) {
     const all = [{ qty: ing.qty, unit: ing.unit }, ...ing.alts];
     const pick = mode === 'metric'
       ? all.find(a => UNITS[a.unit].sys === 'metric')
@@ -207,17 +217,15 @@ export function convert(ing, qty, mode) {
       return mode === 'us' ? fmtUsVolume(base) : (base <= 45 ? fmtSpoon(base) : fmtMetricVolume(base));
     }
   }
-  if (!u) return { n: fmtCount(qty, ing.flags.whole), u: '' };
 
   const base = qty * u.f; // grams or ml
-  const dens = densityFor(ing.name);
   let target = mode;
   if (mode === 'original') target = u.sys === 'spoon' ? 'spoon' : u.sys;
+  // Cups <-> grams only for the few staples with a known density, and marked as an estimate.
+  const dens = mode === 'original' ? null : densityFor(ing.name);
 
   if (u.kind === 'mass') {
-    if (target === 'us' && dens && mode === 'us') {
-      return fmtUsVolume(base / dens.d);
-    }
+    if (target === 'us' && dens) return { ...fmtUsVolume(base / dens.d), est: true };
     if (target === 'us') return fmtUsMass(base, mode === 'original' && ing.unit === 'oz');
     return fmtMetricMass(base);
   }
@@ -229,25 +237,50 @@ export function convert(ing, qty, mode) {
   if (target === 'us') return fmtUsVolume(base);
   // metric
   if (base <= 45) return fmtSpoon(base); // small amounts stay in spoons
-  if (dens && dens.dry && mode === 'metric') return fmtMetricMass(base * dens.d);
+  if (dens && !dens.liquid) return { ...fmtMetricMass(base * dens.d), est: true };
   return fmtMetricVolume(base);
 }
+
+const joinAmt = a => (a.n ? (a.u ? `${a.n} ${a.u}` : a.n) : a.u === 'pinch' ? 'a pinch' : a.u);
 
 export function formatAmount(ing, scale, mode) {
   if (ing.qty == null) return '';
   const s = ing.flags.fixed ? 1 : scale;
   const a = convert(ing, ing.qty * s, mode);
-  let str = a.u ? `${a.n} ${a.u}` : a.n;
+  let str = joinAmt(a);
+  let est = a.est;
   if (ing.qtyMax != null) {
     const b = convert(ing, ing.qtyMax * s, mode);
-    str = b.u === a.u ? `${a.n}–${b.n}${a.u ? ' ' + a.u : ''}` : `${str}–${b.u ? `${b.n} ${b.u}` : b.n}`;
+    est = est || b.est;
+    str = b.u === a.u && a.n && b.n ? `${a.n}–${b.n}${a.u ? ' ' + a.u : ''}` : `${str}–${joinAmt(b)}`;
   }
+  // An estimate from a density: say so, and show the recipe's own measure beside it.
+  if (est) str = `≈${str} (${formatAmount(ing, scale, 'original')})`;
   return str;
 }
 
 // Ingredient name without trailing prep notes (", softened").
 export function shortName(ing) {
   return ing.name.replace(/\s*\([^)]*\)/g, '').split(',')[0].trim();
+}
+
+// Prep notes from the ingredient line ("1 onion, diced" -> "diced") for showing inside the steps.
+// Notes about buying, splitting or seasoning ("divided", "plus more to taste", "see notes") are left out.
+const NOT_PREP = /^(divided|plus\b|for table salt|see notes|homemade|store-bought|at most|for garnish|for dusting|for greasing|to serve|straight from|any percentage|such as|from \d|from one|about\b|optional|if desired|or more|preferably)/i;
+export function prepNote(ing) {
+  const short = shortName(ing);
+  const rest = ing.name.replace(/\s*\([^)]*\)/g, '');
+  const i = rest.indexOf(',');
+  if (i < 0 || !rest.startsWith(short)) return '';
+  return rest.slice(i + 1).split(',').map(x => x.trim()).filter(x => x && !NOT_PREP.test(x)).join(', ');
+}
+export const isOptional = ing => /\boptional\b/i.test(ing.name);
+
+// Plain-text fractions in step text: "1 1/2 minutes" -> "1½ minutes".
+const TEXT_FRACS = { '1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾', '1/8': '⅛', '3/8': '⅜', '5/8': '⅝', '7/8': '⅞' };
+export function prettyFractions(text) {
+  return text.replace(/(?<![\d/])(?:(\d+)\s+)?([1-7]\/[2348])(?![\d/])/g, (all, whole, f) =>
+    TEXT_FRACS[f] ? (whole || '') + TEXT_FRACS[f] : all);
 }
 
 // "medium onions" -> "medium onion" when the amount is one or less.
