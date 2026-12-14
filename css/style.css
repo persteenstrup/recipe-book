@@ -58,6 +58,20 @@ input[type=search] { width: 100%; margin: 12px 0 8px; }
 .steps li.done { color: var(--muted); }
 .steps li.done .inline-amt { background: none; }
 .inline-amt { background: var(--accent-soft); border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
+.prep { color: var(--muted); font-size: .92em; font-style: italic; }
+.warn-item { color: var(--warn-text); background: var(--warn-bg); border-radius: 6px; padding: 2px 6px !important; margin-left: -6px; }
+.warn-item::before { content: "⚠ "; }
+
+/* Once the controls stick to the top, keep only servings and units, on one slim line. */
+.controls { transition: padding .15s; }
+.controls.compact { padding: 6px 10px; gap: 6px; flex-wrap: nowrap; border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
+.controls.compact .multipliers, .controls.compact .menu-btn, .controls.compact .awake-btn { display: none; }
+.controls.compact button { min-height: 34px; }
+.controls.compact .scaler button { width: 34px; }
+.controls.compact .scaler input { padding: 4px; width: 3.4em; }
+.controls.compact .scaler .label { display: none; }
+.controls.compact .seg { margin-left: auto; }
+.controls.compact .seg button { padding: 4px 9px; font-size: .9rem; }
 
 @media (max-width: 520px) {
   body { font-size: 16px; }
@@ -66,7 +80,7 @@ input[type=search] { width: 100%; margin: 12px 0 8px; }
   .multipliers button, .seg button { padding: 6px 10px; }
 }
 @media print {
-  .controls button, .back, .multipliers, .seg { display: none; }
+  .controls button, .back, .multipliers, .seg, .awake-btn { display: none; }
   .controls { position: static; border: 0; padding: 0; }
   body { background: #fff; color: #000; }
 }
