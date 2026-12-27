@@ -1,0 +1,27 @@
+title: Sourdough starter
+makes: 200 g
+tags: [baking, basics, sourdough, vegetarian]
+description: How to wake up a refrigerated starter with two feedings so it is ripe for baking, and how to keep it going week to week. Makes the 200 g needed for two loaves of sourdough bread, plus about 20 g spare for the float test.
+source: Claire Saffitz, NYT Cooking
+url: https://cooking.nytimes.com/article/sourdough-bread
+time: about 24 hrs (mostly waiting)
+
+ingredients:
+  starter: 20 g mature sourdough starter, from the fridge
+  water: 200 g tap water, at room temperature
+  flour: 200 g white bread flour
+
+equipment:
+  - Kitchen scale
+  - Clear lidded container with room for the starter to double !warn
+
+steps:
+  - "First feeding, the morning before you mix the dough: put {starter} in the clean container and return the rest of your starter to the fridge. Stir in {water:half} until the starter is dispersed, then {flour:half} until smooth."
+  - "Cover and leave at room temperature until at least doubled and covered in foamy bubbles, 10 to 12 hours depending on how warm your kitchen is."
+  - "Second feeding, that evening: keep [[20 g]] of the starter and remove the rest, which you can save for {@sourdough-cheese-crackers}. Stir in {water:half}, then {flour:half}. Cover and leave at room temperature overnight."
+  - "Check that it is ripe: the top should be domed, foamy and look about to sink. Drop a teaspoonful into a bowl of room-temperature water. If it floats, it is ready to use in {@sourdough-bread}. If it sinks, wait and test again every 30 minutes."
+  - "Weekly upkeep, for the starter you keep in the fridge: once a week, keep [[25 g !fixed]] and discard the rest. Stir in [[100 g !fixed]] room-temperature water, then [[100 g !fixed]] white bread flour until smooth. Cover, label it, and put it at the back of the fridge."
+
+notes: |
+  This doesn't cover making a starter from scratch. You can get a little from a friend who bakes, or buy one online.
+  Cold slows the yeast and bacteria down, which is why a refrigerated starter needs only one feeding a week but has to be woken up before it can raise bread.

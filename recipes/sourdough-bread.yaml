@@ -1,0 +1,56 @@
+title: Sourdough bread
+makes: 2 loaves
+tags: [baking, bread, sourdough, vegetarian, make-ahead]
+description: Two crusty, open-crumbed loaves raised only with sourdough starter. Spread over three days, with most of the hands-on work on the second. Start on Friday morning to bake on Sunday.
+source: Claire Saffitz, NYT Cooking
+url: https://cooking.nytimes.com/article/sourdough-bread
+time: 3 days (mostly waiting; 50 mins to 1 hr baking per loaf)
+
+ingredients:
+  For the dough:
+    flour: 700 g white bread flour, plus more for dusting
+    whole: 300 g whole-wheat flour, or whole-grain rye or spelt flour or a mix
+    water: 750 g warm water
+    starter: 200 g ripe sourdough starter @sourdough-starter
+    salt: 20 g kosher salt or fine sea salt
+    saltwater: 20 g water
+  For dusting:
+    rice: rice flour, for dusting
+
+equipment:
+  - Kitchen scale
+  - Large mixing bowl !warn
+  - Flexible bench scraper
+  - 8- to 10-inch oval proofing baskets (or mixing bowls), one per loaf
+  - Clean kitchen towels
+  - Large Dutch oven with a lid
+  - Parchment paper
+  - Lame, razor blade or serrated knife
+  - Instant-read thermometer
+
+steps:
+  - "Day 1, wake up the starter: give your starter its two feedings, one in the morning and one in the evening, following {@sourdough-starter}. It will be ready to use on day 2."
+  - "Day 2, soak the flour (autolyse): early in the day, combine {flour} and {whole} in the large bowl. Add {water} at about 90°F (32°C) and mix gently by hand until there are no dry patches. Cover with a damp towel and leave for at least 30 minutes. A couple of hours is better, because gluten develops on its own and saves you mixing later."
+  - "Test the starter: it is ripe when it is domed, foamy and looks about to sink. Drop a teaspoonful into room-temperature water. If it floats, use it. If it sinks, wait and test again every 30 minutes."
+  - "Add the starter: put {starter} on the dough and work it in by pinching with one hand while you turn the bowl with the other, until no streaks are left. The dough will be wet and will stretch easily."
+  - "Add the salt: scatter {salt} and {saltwater} over the dough and pinch them in the same way. The dough will tighten and turn stringy. Cover with the damp towel and rest for 10 minutes."
+  - "Mix: wet one hand, reach under the dough from the side of the bowl, pull a handful up until it resists, and fold it over the top. Give the bowl a quarter turn and repeat for 10 minutes. The dough should go from slack and sticky to smooth and springy."
+  - "Windowpane test: gently stretch a golf-ball-size piece of dough. It is ready when you can get it thin enough to let light through without tearing. If it tears, mix for another 10 minutes and test again. After 20 minutes in total, carry on even if it doesn't pass; the bread will still work. Scrape the dough out, rinse the bowl, and put the dough back in the damp bowl."
+  - "Start the first rise: mark the dough's level on the bowl with tape, and note the time and the dough's temperature. The ideal is 76°F (24°C) to 80°F (27°C). Cooler dough rises more slowly and warmer dough faster. If it is sluggish, move it somewhere warmer, such as the oven with only the light on. Cover with a damp towel and leave for 1 hour."
+  - "Fold every hour: with a wet hand, do four gentle folds, turning the bowl a quarter turn each time, then cover again. Repeat every hour until the dough is pillowy and full of air, 3 to 7 hours. Look for a dough that has roughly doubled past the tape, with bubbles on top and down the sides, and that sits higher in the bowl after each fold."
+  - "Pre-shape: ease the dough onto a lightly floured surface and divide it into equal portions, one per loaf, about [[995 g !fixed]] each. With floured hands, draw the edges of each piece into the middle to make a round, then flip it seam-side down with the scraper. Cover with a towel and rest for 20 minutes."
+  - "Prepare the baskets: meanwhile, line them with clean towels. Mix equal parts bread flour and {rice}, which stops the dough sticking, and dust the towels generously. Keep the rest of this mix for shaping and baking."
+  - "Shape: dust the top of one piece with the flour mix and flip it over with the scraper. Gently stretch it into a square. Fold the left side to the middle and the right side over it, then roll it up from the end nearest you into a fat log. Leave it on its seam for a minute or two to seal, then lift it seam-side up into a basket. Dust the top, cover with a towel, and repeat with the remaining dough."
+  - "Second rise: leave at room temperature until slightly bigger and settled into the basket, 1 to 1 1/2 hours. To test, press a floured finger about 1/2 inch into the dough. If the dent springs straight back, wait 20 minutes and try again. If it fills slowly and leaves a slight mark, it is ready."
+  - "Chill: cover the baskets with plastic wrap and refrigerate overnight, or for up to 2 days. A longer chill gives a tangier loaf."
+  - "Day 3, heat the oven: about an hour before baking, put a rack in the lower third of the oven with the empty Dutch oven on it, lid off. Heat to 500°F (260°C)."
+  - "Turn out a loaf: take one loaf from the fridge, leaving the rest chilling. Rub a little of the flour mix over the exposed side. Lay a sheet of parchment, several inches larger than the basket, on top and flip everything over. Lift off the basket, peel the towel away slowly, and rub more of the flour mix evenly over the rounded top."
+  - "Score: make one long cut about 1/4 inch deep, slightly to one side of the center, with the blade angled toward the middle of the loaf. This controls where the loaf opens as it expands."
+  - "Bake covered: carefully set the hot Dutch oven on the stovetop and lower the loaf in by its parchment without touching the sides. Put the lid on, return it to the oven, and bake for 20 minutes. The trapped steam helps the loaf rise."
+  - "Bake uncovered: take the lid off, lower the oven to 450°F (230°C), and bake until deeply browned all over, 30 to 40 minutes more. Lift the loaf out with tongs."
+  - "Bake the next loaf: return the Dutch oven to the oven, bring the heat back up to 500°F (260°C), and repeat from turning out the loaf."
+
+notes: |
+  The original article, linked at the top, has photos of each stage.
+  The weight per loaf when dividing is our own sum of the ingredients, not a figure from the article.
+  You need an active starter before you begin. The starter recipe covers feeding one for baking and keeping it going week to week, not making one from scratch.

@@ -38,7 +38,7 @@ function baseAmounts(ing) {
 }
 
 // ---------- names ----------
-const PREP = /\b(chopped|diced|minced|sliced|fresh|freshly|finely|roughly|crumbled|melted|softened|peeled|cubed|halved|large|medium|small|whole|ripe|boneless|skinless|packed|firmly|warm|cold|room-temperature|plain or|homemade|american-style|tap|unsalted|low-sodium|store-bought|low-protein|good)\b/gi;
+const PREP = /\b(chopped|diced|minced|sliced|fresh|freshly|finely|roughly|crumbled|melted|softened|peeled|cubed|halved|large|medium|small|whole(?!-)|ripe|boneless|skinless|packed|firmly|warm|cold|room-temperature|plain or|homemade|american-style|tap|unsalted|low-sodium|store-bought|low-protein|good)\b/gi;
 
 // One shopping line per thing you buy: these names are merged whatever the recipe calls them.
 // Order matters: the first match wins.
